@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบวัดอุณหภูมิห้องอบแบบเรียลไทม์ (Line 1 - Machine 1)</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>ระบบวัดอุณหภูมิห้องอบแบบเรียลไทม์</h1>
+      <p class="subtitle">สายการผลิต 1 เครื่องที่ 1 (Line 1 - Machine 1) | ค่าเป้าหมาย (Set): <strong>90.0 °C</strong> (ช่วงยอมรับ: 89.5 – 90.5 °C)</p>
+    </div>
+    <div class="header-actions">
+      <span id="syncStatus" class="badge-sync">พร้อมใช้งาน</span>
+      <span id="lastUpdate" class="badge-time">อัปเดตล่าสุด: --:--:--</span>
+      <button id="btnPrint" class="btn-outline" onclick="window.print()">พิมพ์รายงาน (Audit)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- การ์ดแสดงค่าล่าสุด 4 จุด -->
+    <section class="sensor-grid" id="sensorCards"></section>
+
+    <!-- แถบเลือกดูรายเซ็นเซอร์ -->
+    <section class="filter-bar">
+      <span class="filter-label">เลือกดูจุดวัด (TempCode):</span>
+      <div class="tab-group" id="sensorTabs">
+        <button class="tab-btn active" data-code="ALL">ทั้งหมด (T111–T114)</button>
+        <button class="tab-btn" data-code="T111">T111</button>
+        <button class="tab-btn" data-code="T112">T112</button>
+        <button class="tab-btn" data-code="T113">T113</button>
+        <button class="tab-btn" data-code="T114">T114</button>
+      </div>
+    </section>
+
+    <!-- กราฟแสดงแนวโน้มและเส้นขอบเขต -->
+    <section class="card chart-section">
+      <div class="card-header">
+        <h2>กราฟแนวโน้มอุณหภูมิ (Actual vs Set &amp; Upper/Lower Limit)</h2>
+        <div class="chart-controls">
+          <label for="dateFilter">เลือกวันที่:</label>
+          <select id="dateFilter" class="date-select"></select>
+        </div>
+      </div>
+      <div class="legend-note chart-legend">เส้นประแดง: 90.5 °C (Upper) | เส้นเขียว: 90.0 °C (Set) | เส้นประส้ม: 89.5 °C (Lower)</div>
+      <div class="chart-wrapper">
+        <canvas id="tempChart"></canvas>
+      </div>
+    </section>
+
+    <!-- ตารางสรุปค่าเฉลี่ยสำหรับ Audit และประวัติล่าสุด -->
+    <section class="bottom-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>สรุปผลประจำรอบ (สำหรับรายงาน Audit)</h2>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>TempCode</th>
+              <th>ค่าเป้าหมาย (Set)</th>
+              <th>ค่าเฉลี่ย (Avg)</th>
+              <th>ต่ำสุด (Min)</th>
+              <th>สูงสุด (Max)</th>
+              <th>สถานะภาพรวม</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>บันทึกข้อมูลล่าสุด (DataLog)</h2>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>TempCode</th>
+                <th>Value</th>
+                <th>Unit</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

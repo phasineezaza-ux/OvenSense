@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f62fe" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="OvenSense" />
   <title>ระบบวัดอุณหภูมิห้องอบแบบเรียลไทม์ (Line 1 - Machine 1)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -73,19 +79,21 @@
         <div class="card-header">
           <h2>สรุปผลประจำรอบ (สำหรับรายงาน Audit)</h2>
         </div>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>TempCode</th>
-              <th>ค่าเป้าหมาย (Set)</th>
-              <th>ค่าเฉลี่ย (Avg)</th>
-              <th>ต่ำสุด (Min)</th>
-              <th>สูงสุด (Max)</th>
-              <th>สถานะภาพรวม</th>
-            </tr>
-          </thead>
-          <tbody id="summaryTableBody"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>TempCode</th>
+                <th>ค่าเป้าหมาย (Set)</th>
+                <th>ค่าเฉลี่ย (Avg)</th>
+                <th>ต่ำสุด (Min)</th>
+                <th>สูงสุด (Max)</th>
+                <th>สถานะภาพรวม</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card">
@@ -114,5 +122,14 @@
   </main>
 
   <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.error("ลงทะเบียน Service Worker ไม่สำเร็จ:", err);
+        });
+      });
+    }
+  </script>
 </body>
 </html>

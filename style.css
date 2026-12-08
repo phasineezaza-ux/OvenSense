@@ -334,6 +334,7 @@ body {
     display: none;
   }
 }
+
 .badge-sync {
   background: #f1f5f9;
   color: #475569;
@@ -357,6 +358,7 @@ body {
   background: var(--warn-bg);
   color: var(--warn-text);
 }
+
 @media (max-width: 600px) {
   .topbar {
     padding: 14px 16px;
@@ -389,10 +391,41 @@ body {
     height: 240px;
   }
 
+  .bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .bottom-grid .card {
+    min-width: 0;
+    padding: 14px 12px;
+  }
+
+  .card-header h2 {
+    font-size: 0.98rem;
+  }
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .data-table {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 0.72rem;
+  }
+
   .data-table th,
   .data-table td {
-    padding: 7px 6px;
-    font-size: 0.8rem;
-    white-space: nowrap;
+    padding: 6px 4px;
+    word-break: break-word;
+    line-height: 1.25;
+  }
+
+  .data-table .status-pill {
+    padding: 2px 6px;
+    font-size: 0.68rem;
   }
 }

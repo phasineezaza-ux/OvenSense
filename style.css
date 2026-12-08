@@ -357,3 +357,42 @@ body {
   background: var(--warn-bg);
   color: var(--warn-text);
 }
+@media (max-width: 600px) {
+  .topbar {
+    padding: 14px 16px;
+  }
+
+  .topbar h1 {
+    font-size: 1.15rem;
+  }
+
+  .container {
+    margin: 14px auto;
+    padding: 0 12px;
+    gap: 14px;
+  }
+
+  .sensor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sensor-card {
+    padding: 12px 14px;
+  }
+
+  .temp-main {
+    font-size: 1.55rem;
+  }
+
+  .chart-wrapper {
+    height: 240px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 7px 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}
